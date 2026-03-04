@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks List</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>All Tasks</h1>
+    {% for task in tasks %}
+        <h2>{{ task.task_name }}</h2>
+        <p>Created: {{ task.task_time }}</p>
+    {% empty %}
+        <p>No tasks yet.</p>
+    {% endfor %}
+    <a href="{% url 'main' %}">Add New Task</a>
+</body>
+</html>
